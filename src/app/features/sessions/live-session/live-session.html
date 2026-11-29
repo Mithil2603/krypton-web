@@ -1,0 +1,133 @@
+<div class="page">
+  @if (loading()) {
+    <app-muted-text>Loading session...</app-muted-text>
+  } @else if (errorMessage() && !session()) {
+    <app-error-text [message]="errorMessage()" />
+  } @else if (session(); as s) {
+    <app-card>
+      <app-status-pill [status]="s.status" />
+      <h1 class="card-title" style="margin-top: 8px;">
+        {{ workout()?.name || 'Session #' + s.id }}
+      </h1>
+      <p class="muted">
+        Started {{ s.startedAt | date: 'short' }}
+        @if (s.completedAt) {
+          &middot; Ended {{ s.completedAt | date: 'short' }}
+        }
+      </p>
+
+      @if (!isInProgress()) {
+        <p class="muted" style="margin-top: 10px;">
+          {{ s.totalSets }} sets &middot; {{ s.totalReps }} reps &middot; {{ s.totalVolumeKg }} kg volume
+          &middot; {{ s.durationSeconds }}s
+        </p>
+      }
+    </app-card>
+
+    <app-error-text [message]="actionError()" />
+
+    @if (isInProgress()) {
+      <app-card title="Log a set">
+        <form [formGroup]="logForm" (ngSubmit)="submitLogSet()">
+          <app-form-field label="Exercise" for="exerciseId">
+            <select
+              id="exerciseId"
+              formControlName="exerciseId"
+              (change)="onExerciseChange($any($event.target).value)"
+            >
+              <option [value]="0" disabled>Select an exercise</option>
+              @for (exercise of workout()?.exercises; track exercise.id) {
+                <option [value]="exercise.exerciseId">{{ exercise.exerciseName }}</option>
+              }
+            </select>
+          </app-form-field>
+
+          <div class="row">
+            <app-form-field label="Set #" for="setNumber">
+              <input id="setNumber" type="number" formControlName="setNumber" min="1" />
+            </app-form-field>
+            <app-form-field label="Reps" for="reps">
+              <input id="reps" type="number" formControlName="reps" min="0" />
+            </app-form-field>
+            <app-form-field label="Weight (kg)" for="weightKg">
+              <input id="weightKg" type="number" formControlName="weightKg" min="0" step="0.5" />
+            </app-form-field>
+            <app-form-field label="Duration (s)" for="durationSeconds">
+              <input id="durationSeconds" type="number" formControlName="durationSeconds" min="0" />
+            </app-form-field>
+          </div>
+
+          <app-button type="submit" [disabled]="logForm.invalid || logging()">
+            {{ logging() ? 'Logging...' : 'Log set' }}
+          </app-button>
+        </form>
+      </app-card>
+
+      <app-card title="Swap exercise" subtitle="Replace an exercise for this session only">
+        <form [formGroup]="swapForm" (ngSubmit)="submitSwap()">
+          <app-form-field label="Original exercise" for="originalExerciseId">
+            <select id="originalExerciseId" formControlName="originalExerciseId">
+              <option [value]="0" disabled>Select an exercise</option>
+              @for (exercise of workout()?.exercises; track exercise.id) {
+                <option [value]="exercise.exerciseId">{{ exercise.exerciseName }}</option>
+              }
+            </select>
+          </app-form-field>
+
+          <app-form-field label="New exercise id" for="newExerciseId">
+            <input id="newExerciseId" type="number" formControlName="newExerciseId" min="1" />
+          </app-form-field>
+
+          <app-button type="submit" variant="secondary" [disabled]="swapForm.invalid || swapping()">
+            {{ swapping() ? 'Swapping...' : 'Swap exercise' }}
+          </app-button>
+        </form>
+      </app-card>
+
+      <div class="row">
+        <app-button [disabled]="finishing()" (pressed)="completeSession()">
+          {{ finishing() ? 'Working...' : 'Complete session' }}
+        </app-button>
+        <app-button variant="danger" [disabled]="finishing()" (pressed)="abandonSession()">
+          Abandon
+        </app-button>
+      </div>
+    }
+
+    @if (s.previousValues.length > 0) {
+      <h2 class="card-title" style="margin: 20px 0 10px;">Previous values</h2>
+
+      @for (prev of s.previousValues; track prev.exerciseId) {
+        <app-card [title]="exerciseName(prev.exerciseId)">
+          <p class="muted" style="margin: 4px 0 10px;">
+            Last done {{ prev.completedAt | date: 'short' }}
+          </p>
+          @for (set of prev.sets; track set.id) {
+            <p class="muted">
+              Set {{ set.setNumber }}:
+              @if (set.reps) { {{ set.reps }} reps }
+              @if (set.weightKg) { &middot; {{ set.weightKg }} kg }
+              @if (set.durationSeconds) { &middot; {{ set.durationSeconds }}s }
+            </p>
+          }
+        </app-card>
+      }
+    }
+
+    <h2 class="card-title" style="margin: 20px 0 10px;">Logged this session</h2>
+
+    @if (s.setLogs.length === 0) {
+      <app-muted-text>No sets logged yet.</app-muted-text>
+    } @else {
+      @for (log of s.setLogs; track log.id) {
+        <app-card [title]="exerciseName(log.exerciseId) + ' · Set ' + log.setNumber">
+          <p class="muted">
+            @if (log.reps) { {{ log.reps }} reps }
+            @if (log.weightKg) { &middot; {{ log.weightKg }} kg }
+            @if (log.durationSeconds) { &middot; {{ log.durationSeconds }}s }
+          </p>
+        </app-card>
+      }
+    }
+  }
+</div>

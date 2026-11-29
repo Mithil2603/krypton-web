@@ -1,0 +1,26 @@
+<div class="page">
+  <h1 class="card-title" style="margin-bottom: 16px;">Workouts</h1>
+
+  @if (loading()) {
+    <app-muted-text>Loading workouts...</app-muted-text>
+  } @else if (errorMessage()) {
+    <app-error-text [message]="errorMessage()" />
+  } @else if (workouts().length === 0) {
+    <app-muted-text>No workouts available yet.</app-muted-text>
+  } @else {
+    @for (workout of workouts(); track workout.id) {
+      <a style="display: block; text-decoration: none; color: inherit;" [routerLink]="['/workouts', workout.id]">
+        <app-card [title]="workout.name">
+          @if (workout.isSystemWorkout) {
+            <app-badge variant="system">System</app-badge>
+          } @else {
+            <app-badge variant="mine">Mine</app-badge>
+          }
+          <p class="muted" style="margin-top: 8px;">
+            {{ workout.location || 'Anywhere' }} &middot; ~{{ workout.estimatedMinutes }} min
+          </p>
+        </app-card>
+      </a>
+    }
+  }
+</div>

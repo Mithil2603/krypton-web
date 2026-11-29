@@ -1,0 +1,33 @@
+<div class="page">
+  <div style="max-width: 420px; margin: 60px auto 0;">
+    <app-card title="Create account" subtitle="Start training with Krypton">
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <app-form-field label="First name" for="firstName">
+          <input id="firstName" type="text" formControlName="firstName" />
+        </app-form-field>
+
+        <app-form-field label="Last name (optional)" for="lastName">
+          <input id="lastName" type="text" formControlName="lastName" />
+        </app-form-field>
+
+        <app-form-field label="Email" for="email">
+          <input id="email" type="email" formControlName="email" autocomplete="email" />
+        </app-form-field>
+
+        <app-form-field label="Password" for="password">
+          <input id="password" type="password" formControlName="password" autocomplete="new-password" />
+        </app-form-field>
+
+        <app-error-text [message]="errorMessage()" />
+
+        <app-button type="submit" [disabled]="form.invalid || submitting()">
+          {{ submitting() ? 'Creating account...' : 'Create account' }}
+        </app-button>
+      </form>
+
+      <p class="muted" style="margin-top: 14px;">
+        Already have an account? <a routerLink="/login">Log in</a>
+      </p>
+    </app-card>
+  </div>
+</div>

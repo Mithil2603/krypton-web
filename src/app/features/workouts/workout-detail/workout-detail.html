@@ -1,0 +1,31 @@
+<div class="page">
+  @if (loading()) {
+    <app-muted-text>Loading workout...</app-muted-text>
+  } @else if (errorMessage() && !workout()) {
+    <app-error-text [message]="errorMessage()" />
+  } @else if (workout(); as w) {
+    <app-card
+      [title]="w.name"
+      [subtitle]="(w.location || 'Anywhere') + ' · ~' + w.estimatedMinutes + ' min'"
+    >
+      <app-error-text [message]="errorMessage()" />
+
+      <app-button [disabled]="starting()" (pressed)="startSession()">
+        {{ starting() ? 'Starting...' : 'Start session' }}
+      </app-button>
+    </app-card>
+
+    <h2 class="card-title" style="margin: 20px 0 10px;">Exercises</h2>
+
+    @for (exercise of w.exercises; track exercise.id) {
+      <app-card [title]="(exercise.orderIndex + 1) + '. ' + exercise.exerciseName">
+        <p class="muted">
+          {{ exercise.sets }} sets
+          @if (exercise.reps) { &middot; {{ exercise.reps }} reps }
+          @if (exercise.durationSeconds) { &middot; {{ exercise.durationSeconds }}s }
+          &middot; {{ exercise.restSeconds }}s rest
+        </p>
+      </app-card>
+    }
+  }
+</div>
