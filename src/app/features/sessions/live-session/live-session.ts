@@ -5,14 +5,26 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { DatePipe } from '@angular/common';
 import { SessionService } from '../../../core/services/session.service';
 import { WorkoutService } from '../../../core/services/workout.service';
+import { ExerciseService } from '../../../core/services/exercise.service';
 import { SessionDetailResponse } from '../../../core/models/session.models';
 import { WorkoutDetail } from '../../../core/models/workout.models';
+import { ExerciseDetail } from '../../../core/models/exercise.models';
 import { extractErrorMessage } from '../../../core/utils/error.util';
-import { Card, Button, StatusPill, FormField, ErrorText, MutedText } from '../../../shared/ui';
+import { Card, Button, StatusPill, FormField, ErrorText, MutedText, ExerciseDemoPlayer } from '../../../shared/ui';
 
 @Component({
   selector: 'app-live-session',
-  imports: [ReactiveFormsModule, DatePipe, Card, Button, StatusPill, FormField, ErrorText, MutedText],
+  imports: [
+    ReactiveFormsModule,
+    DatePipe,
+    Card,
+    Button,
+    StatusPill,
+    FormField,
+    ErrorText,
+    MutedText,
+    ExerciseDemoPlayer
+  ],
   templateUrl: './live-session.html'
 })
 export class LiveSession implements OnInit {
@@ -21,14 +33,19 @@ export class LiveSession implements OnInit {
   private readonly router = inject(Router);
   private readonly sessionService = inject(SessionService);
   private readonly workoutService = inject(WorkoutService);
+  private readonly exerciseService = inject(ExerciseService);
 
   private sessionId = 0;
+  private readonly demoCache = new Map<number, ExerciseDetail>();
 
   readonly session = signal<SessionDetailResponse | null>(null);
   readonly workout = signal<WorkoutDetail | null>(null);
   readonly loading = signal(true);
   readonly errorMessage = signal<string | null>(null);
   readonly actionError = signal<string | null>(null);
+
+  readonly currentExerciseDemo = signal<ExerciseDetail | null>(null);
+  readonly loadingDemo = signal(false);
 
   readonly logging = signal(false);
   readonly swapping = signal(false);
@@ -65,6 +82,31 @@ export class LiveSession implements OnInit {
     const id = Number(exerciseId);
     const loggedCount = this.session()?.setLogs.filter((s) => s.exerciseId === id).length ?? 0;
     this.logForm.patchValue({ exerciseId: id, setNumber: loggedCount + 1 });
+    this.loadDemoFor(id);
+  }
+
+  private loadDemoFor(exerciseId: number): void {
+    if (!exerciseId) {
+      this.currentExerciseDemo.set(null);
+      return;
+    }
+
+    const cached = this.demoCache.get(exerciseId);
+    if (cached) {
+      this.currentExerciseDemo.set(cached);
+      return;
+    }
+
+    this.loadingDemo.set(true);
+    this.exerciseService.getExerciseById(exerciseId).subscribe({
+      next: (detail) => {
+        this.demoCache.set(exerciseId, detail);
+        this.currentExerciseDemo.set(detail);
+        this.loadingDemo.set(false);
+      },
+      // The live set logger must keep working even if the demo fetch fails.
+      error: () => this.loadingDemo.set(false)
+    });
   }
 
   submitLogSet(): void {
@@ -164,6 +206,10 @@ export class LiveSession implements OnInit {
             next: (workout) => {
               this.workout.set(workout);
               this.loading.set(false);
+
+              if (workout.exercises.length > 0) {
+                this.loadDemoFor(workout.exercises[0].exerciseId);
+              }
             },
             error: (err: HttpErrorResponse) => {
               this.errorMessage.set(extractErrorMessage(err));

@@ -1,11 +1,1 @@
-<nav class="topbar">
-  <a class="brand" routerLink="/workouts">Krypton</a>
-  <div class="links">
-    @if (authService.isAuthenticated()) {
-      <span class="muted">{{ authService.currentUser()?.firstName }}</span>
-      <button class="secondary" (click)="logout()">Log out</button>
-    }
-  </div>
-</nav>
-
 <router-outlet />

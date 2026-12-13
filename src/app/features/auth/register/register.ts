@@ -4,11 +4,12 @@ import { Router, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { AuthService } from '../../../core/services/auth.service';
 import { extractErrorMessage } from '../../../core/utils/error.util';
-import { Card, Button, FormField, ErrorText } from '../../../shared/ui';
+import { Button, FormField, ErrorText } from '../../../shared/ui';
+import { AuthShell } from '../auth-shell/auth-shell';
 
 @Component({
   selector: 'app-register',
-  imports: [ReactiveFormsModule, RouterLink, Card, Button, FormField, ErrorText],
+  imports: [ReactiveFormsModule, RouterLink, Button, FormField, ErrorText, AuthShell],
   templateUrl: './register.html'
 })
 export class Register {
@@ -25,6 +26,11 @@ export class Register {
 
   readonly submitting = signal(false);
   readonly errorMessage = signal<string | null>(null);
+  readonly showPassword = signal(false);
+
+  togglePassword(): void {
+    this.showPassword.update((v) => !v);
+  }
 
   submit(): void {
     if (this.form.invalid || this.submitting()) {
@@ -42,7 +48,7 @@ export class Register {
         passwordHash: this.form.value.password!
       })
       .subscribe({
-        next: () => this.router.navigateByUrl('/workouts'),
+        next: () => this.router.navigateByUrl('/app/dashboard'),
         error: (err: HttpErrorResponse) => {
           this.errorMessage.set(extractErrorMessage(err));
           this.submitting.set(false);

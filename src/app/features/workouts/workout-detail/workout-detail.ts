@@ -5,14 +5,16 @@ import { WorkoutService } from '../../../core/services/workout.service';
 import { SessionService } from '../../../core/services/session.service';
 import { WorkoutDetail as WorkoutDetailModel } from '../../../core/models/workout.models';
 import { extractErrorMessage } from '../../../core/utils/error.util';
-import { Card, Button, ErrorText, MutedText } from '../../../shared/ui';
+import { workoutImage } from '../../../core/utils/workout-image.util';
+import { Card, Button, ErrorText, MutedText, LinkButton } from '../../../shared/ui';
 
 @Component({
   selector: 'app-workout-detail',
-  imports: [Card, Button, ErrorText, MutedText],
+  imports: [Card, Button, ErrorText, MutedText, LinkButton],
   templateUrl: './workout-detail.html'
 })
 export class WorkoutDetail implements OnInit {
+  protected readonly workoutImage = workoutImage;
   readonly workout = signal<WorkoutDetailModel | null>(null);
   readonly loading = signal(true);
   readonly starting = signal(false);
@@ -50,7 +52,7 @@ export class WorkoutDetail implements OnInit {
     this.errorMessage.set(null);
 
     this.sessionService.startSession({ workoutId: workout.id }).subscribe({
-      next: (session) => this.router.navigate(['/sessions', session.id]),
+      next: (session) => this.router.navigate(['/app/sessions', session.id]),
       error: (err: HttpErrorResponse) => {
         this.errorMessage.set(extractErrorMessage(err));
         this.starting.set(false);

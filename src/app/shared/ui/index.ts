@@ -5,3 +5,7 @@ export * from './status-pill/status-pill';
 export * from './form-field/form-field';
 export * from './error-text/error-text';
 export * from './muted-text/muted-text';
+export * from './link-button/link-button';
+export * from './stat-tile/stat-tile';
+export * from './brand/brand';
+export * from './exercise-demo/exercise-demo';

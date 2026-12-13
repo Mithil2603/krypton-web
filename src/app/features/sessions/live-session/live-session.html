@@ -27,6 +27,15 @@
     <app-error-text [message]="actionError()" />
 
     @if (isInProgress()) {
+      <app-card>
+        <app-exercise-demo
+          [demo]="currentExerciseDemo()?.demo ?? null"
+          [loading]="loadingDemo()"
+          [exerciseName]="currentExerciseDemo()?.name ?? exerciseName(logForm.get('exerciseId')?.value ?? 0)"
+          playTrigger="visible"
+        />
+      </app-card>
+
       <app-card title="Log a set">
         <form [formGroup]="logForm" (ngSubmit)="submitLogSet()">
           <app-form-field label="Exercise" for="exerciseId">

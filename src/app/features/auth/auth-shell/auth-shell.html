@@ -1,0 +1,31 @@
+<div class="auth-shell">
+  <aside class="auth-visual">
+    <div class="auth-visual-glow" aria-hidden="true"></div>
+    <app-brand size="lg" />
+
+    <div class="auth-visual-copy">
+      <span class="auth-visual-eyebrow">
+        <span class="auth-visual-dot"></span>
+        Home workouts &middot; Gym training &middot; Your own programs
+      </span>
+      <h1>Train<br><span class="auth-accent">sharp.</span></h1>
+      <p>I'm the coach in your pocket. I plan the session, count every rep, and remember exactly what you lifted last time.</p>
+    </div>
+
+    <ul class="auth-visual-features">
+      @for (feature of features; track feature) {
+        <li>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>
+          {{ feature }}
+        </li>
+      }
+    </ul>
+  </aside>
+
+  <main class="auth-form-panel">
+    <div class="auth-form-wrap">
+      <app-brand size="lg" />
+      <ng-content />
+    </div>
+  </main>
+</div>

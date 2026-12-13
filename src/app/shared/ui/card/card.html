@@ -1,4 +1,8 @@
-<div class="card">
+<div class="card" [class.has-image]="image() || hasMedia()">
+  <ng-content select="[card-media]" />
+  @if (image()) {
+    <img class="card-image" [src]="image()" alt="" />
+  }
   @if (title()) {
     <span class="card-title">{{ title() }}</span>
   }

@@ -1,0 +1,21 @@
+<div class="page">
+  @if (loading()) {
+    <app-muted-text>Loading exercise...</app-muted-text>
+  } @else if (errorMessage() && !exercise()) {
+    <app-error-text [message]="errorMessage()" />
+  } @else if (exercise(); as e) {
+    <app-exercise-demo [demo]="e.demo" [exerciseName]="e.name" playTrigger="visible" />
+
+    <h1 class="card-title" style="font-size: 1.6rem; margin: 16px 0 4px;">{{ e.name }}</h1>
+    <p class="muted" style="margin: 0 0 14px;">
+      {{ e.category }} &middot; {{ e.muscleGroup }} &middot; {{ e.equipment }}
+      @if (e.level) { &middot; {{ e.level }} }
+    </p>
+
+    @if (e.description) {
+      <app-card title="How to">
+        <p class="muted">{{ e.description }}</p>
+      </app-card>
+    }
+  }
+</div>

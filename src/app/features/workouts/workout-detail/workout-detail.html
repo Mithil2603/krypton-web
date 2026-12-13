@@ -7,6 +7,7 @@
     <app-card
       [title]="w.name"
       [subtitle]="(w.location || 'Anywhere') + ' · ~' + w.estimatedMinutes + ' min'"
+      [image]="workoutImage(w.id)"
     >
       <app-error-text [message]="errorMessage()" />
 
@@ -25,6 +26,14 @@
           @if (exercise.durationSeconds) { &middot; {{ exercise.durationSeconds }}s }
           &middot; {{ exercise.restSeconds }}s rest
         </p>
+        <app-link-button
+          variant="ghost"
+          size="sm"
+          [routerLink]="['/app/exercises', exercise.exerciseId]"
+          style="margin-top: 10px;"
+        >
+          View demo
+        </app-link-button>
       </app-card>
     }
   }

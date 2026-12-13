@@ -1,0 +1,211 @@
+<div class="landing">
+  <header class="landing-nav">
+    <app-brand size="lg" />
+    <nav class="landing-nav-links">
+      <a href="#how" (click)="scrollToSection($event, 'how')">How it works</a>
+      <a href="#form" (click)="scrollToSection($event, 'form')">Form guides</a>
+      @if (authService.isAuthenticated()) {
+        <app-link-button routerLink="/app/dashboard" size="sm">Go to dashboard</app-link-button>
+      } @else {
+        <app-link-button routerLink="/login" variant="ghost" size="sm">Log in</app-link-button>
+        <app-link-button routerLink="/register" size="sm">Get Krypton</app-link-button>
+      }
+    </nav>
+  </header>
+
+  <section class="landing-hero">
+    <div class="landing-hero-glow" aria-hidden="true"></div>
+    <div class="landing-hero-copy">
+      <span class="landing-eyebrow kr-up">
+        <span class="landing-dot kr-blink"></span>
+        Home workouts &middot; Gym training &middot; Your own programs
+      </span>
+      <h1 class="landing-h1 kr-up">Train<br><span class="landing-accent-text kr-flicker">sharp.</span></h1>
+      <p class="landing-lede kr-up">
+        I’m the coach in your pocket. I plan the session, count every rep, and remember exactly
+        what you lifted last time.
+      </p>
+      <div class="landing-hero-actions kr-up">
+        @if (authService.isAuthenticated()) {
+          <app-link-button routerLink="/app/dashboard">Go to dashboard</app-link-button>
+        } @else {
+          <app-link-button routerLink="/register">Get started free</app-link-button>
+        }
+        <a href="#how" class="btn-pill outline" (click)="scrollToSection($event, 'how')">
+          See how it works
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="landing-hero-visual kr-up">
+      <div class="landing-hero-panel">
+        <div class="landing-hero-panel-head">
+          <span class="landing-hero-panel-tag">FORM GUIDE &middot; SET 2 OF 4</span>
+          <span class="landing-hero-panel-title">Push-up</span>
+        </div>
+        <span class="landing-hero-panel-rep">Rep {{ rep() }} / 15</span>
+        <div class="landing-hero-panel-stats">
+          <div class="landing-hero-stat">
+            <span class="landing-hero-stat-label">LAST TIME</span>
+            <span class="landing-hero-stat-value">13 reps</span>
+          </div>
+          <div class="landing-hero-stat">
+            <span class="landing-hero-stat-label">REST NEXT</span>
+            <span class="landing-hero-stat-value">01:15</span>
+          </div>
+          <button type="button" class="landing-hero-count-btn" (click)="nextRep()">Count a rep</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="landing-marquee">
+    <div class="landing-marquee-track">
+      <span>LIFT</span><span>&times;</span><span>LOG</span><span>&times;</span><span>REPEAT</span><span>&times;</span>
+      <span>HOME</span><span>&times;</span><span>GYM</span><span>&times;</span><span>PROGRESS</span><span>&times;</span>
+      <span>LIFT</span><span>&times;</span><span>LOG</span><span>&times;</span><span>REPEAT</span><span>&times;</span>
+      <span>HOME</span><span>&times;</span><span>GYM</span><span>&times;</span><span>PROGRESS</span><span>&times;</span>
+    </div>
+  </div>
+
+  <section class="landing-proof" aria-label="Real training">
+    <img class="landing-proof-img" src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?w=1600&q=80&auto=format&fit=crop" alt="Lifter resting between sets on a barbell" loading="lazy" />
+    <div class="landing-proof-overlay">
+      <div class="landing-proof-inner">
+        <span class="landing-proof-eyebrow">NO FILTERS, JUST REPS</span>
+        <h2 class="landing-proof-h">Real training.<br>Real numbers.</h2>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="landing-statements">
+    <div class="landing-statement">
+      <h2 class="landing-statement-h">I plan<span class="landing-accent-text">.</span></h2>
+      <div class="landing-statement-body">
+        <p>
+          Tell me what you’ve got: a pair of dumbbells, a full gym, or just your living-room
+          floor. I build the program around it, week by week.
+        </p>
+        <div class="landing-tags">
+          <span class="landing-tag landing-tag-accent">30-Day Home Beginner</span>
+          <span class="landing-tag">Dumbbell Strength</span>
+          <span class="landing-tag">Push Pull Legs</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="landing-statement">
+      <h2 class="landing-statement-h">I count<span class="landing-accent-text">.</span></h2>
+      <div class="landing-statement-body">
+        <p>Every set, every rep, every rest. One tap to log it, a timer that tells you when to go again. You lift, I keep score.</p>
+        <div class="landing-set-log">
+          <div class="landing-set-row done">
+            <span>Set 1</span><span class="muted-inline">15 kg</span><span>10 reps</span>
+            <span class="landing-set-check">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>
+            </span>
+          </div>
+          <div class="landing-set-row done">
+            <span>Set 2</span><span class="muted-inline">15 kg</span><span>10 reps</span>
+            <span class="landing-set-check">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>
+            </span>
+          </div>
+          <div class="landing-set-row">
+            <span>Set 3</span><span class="muted-inline">15 kg</span><span class="muted-inline">— reps</span>
+            <span class="landing-set-pending kr-blink"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="landing-statement">
+      <h2 class="landing-statement-h">I adapt<span class="landing-accent-text">.</span></h2>
+      <div class="landing-statement-body">
+        <p>Missed a day? Life happens. I shuffle the rest of your week so nothing gets skipped and nothing gets doubled up.</p>
+        <div class="landing-week">
+          @for (d of week(); track d.day) {
+            <div class="landing-week-day" [class]="d.kind">
+              <span class="landing-week-label">{{ d.day }}</span>
+              <span class="landing-week-value">{{ d.label }}</span>
+            </div>
+          }
+        </div>
+        <button type="button" class="landing-skip-btn" (click)="toggleSkip()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3" /></svg>
+          {{ skipLabel() }}
+        </button>
+      </div>
+    </div>
+
+    <div class="landing-statement no-border-bottom">
+      <h2 class="landing-statement-h">I remember<span class="landing-accent-text">.</span></h2>
+      <div class="landing-statement-body">
+        <p>What you lifted, how many reps, when you last trained legs. So every session starts from your last best, not from zero.</p>
+        <div class="landing-compare">
+          <div class="landing-compare-tile">
+            <span class="landing-compare-label">LAST WEEK</span>
+            <span class="landing-compare-value">14 kg &times; 10</span>
+          </div>
+          <div class="landing-compare-tile pr">
+            <span class="landing-compare-label">TODAY &middot; NEW PR</span>
+            <span class="landing-compare-value">15 kg &times; 10</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="form" class="landing-cues">
+    <div class="landing-cues-head">
+      <h2 class="landing-cues-h">I’m picky about form<span class="landing-accent-text">.</span></h2>
+      <p>Every exercise comes with the one cue that matters most. Tap a card to see what most people get wrong.</p>
+    </div>
+    <div class="landing-cues-grid">
+      @for (cue of cues; track cue.name; let i = $index) {
+        <button type="button" class="landing-cue-card" [class.flipped]="flipped()[i]" (click)="flip(i)">
+          <span class="landing-cue-tag">{{ flipped()[i] ? 'COMMON MISTAKE' : 'DO THIS' }}</span>
+          <span class="landing-cue-name">{{ cue.name }}<span class="landing-accent-text">.</span></span>
+          <span class="landing-cue-text">{{ flipped()[i] ? cue.bad : cue.good }}</span>
+          <span class="landing-cue-hint">{{ flipped()[i] ? 'Tap to see the fix' : 'Tap to see the mistake' }}</span>
+        </button>
+      }
+    </div>
+  </section>
+
+  <section class="landing-kinetic" aria-label="No more guesswork">
+    <div class="landing-kinetic-track">
+      <span>NO MORE</span><span class="outline">GUESSWORK</span><span>NO MORE</span><span class="outline">GUESSWORK</span>
+    </div>
+    <div class="landing-kinetic-track reverse">
+      <span class="outline dim">JUST REPS</span><span class="landing-accent-text">THAT COUNT</span><span class="outline dim">JUST REPS</span><span class="landing-accent-text">THAT COUNT</span>
+    </div>
+  </section>
+
+  <section id="get" class="landing-closing">
+    <div class="landing-closing-panel">
+      <div class="landing-closing-copy">
+        <h2>Your first rep starts today.</h2>
+        <p>Free coach programs for home and gym. No equipment needed to start.</p>
+      </div>
+      <div class="landing-closing-actions">
+        @if (authService.isAuthenticated()) {
+          <app-link-button routerLink="/app/dashboard" variant="ghost">Go to dashboard</app-link-button>
+        } @else {
+          <app-link-button routerLink="/register" variant="ghost">Create your free account</app-link-button>
+          <app-link-button routerLink="/login" variant="ghost">Log in</app-link-button>
+        }
+      </div>
+    </div>
+  </section>
+
+  <footer class="landing-footer">
+    <app-brand />
+    <nav class="landing-footer-links">
+      <a href="#how" (click)="scrollToSection($event, 'how')">How it works</a>
+      <a href="#form" (click)="scrollToSection($event, 'form')">Form guides</a>
+    </nav>
+    <span class="landing-footer-copy">&copy; 2026 Krypton</span>
+  </footer>
+</div>

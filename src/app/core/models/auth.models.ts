@@ -22,6 +22,15 @@ export interface UserResponse {
 export interface AuthResponse {
   success: boolean;
   token: string;
+  refreshToken: string;
   expiresAt: string;
   user: UserResponse | null;
+}
+
+export interface RefreshRequest {
+  refreshToken: string;
+}
+
+export interface LogoutRequest {
+  refreshToken: string;
 }

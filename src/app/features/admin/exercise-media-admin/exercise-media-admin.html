@@ -1,0 +1,173 @@
+<div class="page-wide">
+  <h1 class="card-title" style="font-size: 2rem; margin-bottom: 4px;">Exercise media</h1>
+  <p class="muted" style="margin-bottom: 20px;">
+    {{ missingTotal() }} exercise{{ missingTotal() === 1 ? '' : 's' }} still missing a demo video
+  </p>
+
+  <div class="row" style="grid-template-columns: 360px 1fr; align-items: start;">
+    <app-card title="Missing videos">
+      @if (loadingMissing()) {
+        <app-muted-text>Loading...</app-muted-text>
+      } @else if (missingError()) {
+        <app-error-text [message]="missingError()" />
+      } @else if (missingVideos().length === 0) {
+        <app-muted-text>Every active exercise has a video. Nice.</app-muted-text>
+      } @else {
+        @for (exercise of missingVideos(); track exercise.id) {
+          <button
+            type="button"
+            class="btn-pill ghost sm"
+            style="width: 100%; justify-content: flex-start; margin-bottom: 8px;"
+            [class.outline]="selectedExerciseId() === exercise.id"
+            (click)="selectExercise(exercise)"
+          >
+            {{ exercise.name }}
+          </button>
+        }
+
+        <div class="row" style="grid-template-columns: 1fr 1fr; margin-top: 10px;">
+          <app-button
+            variant="secondary"
+            [disabled]="missingPage() <= 1"
+            (pressed)="loadMissing(missingPage() - 1)"
+          >
+            Prev
+          </app-button>
+          <app-button
+            variant="secondary"
+            [disabled]="missingPage() >= missingTotalPages"
+            (pressed)="loadMissing(missingPage() + 1)"
+          >
+            Next
+          </app-button>
+        </div>
+        <p class="muted" style="margin-top: 8px; text-align: center;">
+          Page {{ missingPage() }} of {{ missingTotalPages }}
+        </p>
+      }
+    </app-card>
+
+    <div>
+      @if (!selectedExerciseId()) {
+        <app-card>
+          <app-muted-text>Pick an exercise from the missing-videos list to manage its media.</app-muted-text>
+        </app-card>
+      } @else {
+        <app-card [title]="selectedExerciseName() ?? ''">
+          @if (loadingMedia()) {
+            <app-muted-text>Loading media...</app-muted-text>
+          } @else if (mediaError()) {
+            <app-error-text [message]="mediaError()" />
+          } @else if (media().length === 0) {
+            <app-muted-text>No media yet for this exercise.</app-muted-text>
+          } @else {
+            @for (item of media(); track item.id) {
+              <div class="card" style="margin-bottom: 8px;">
+                <app-badge [variant]="item.type === 'Video' ? 'system' : 'neutral'">{{ item.type }}</app-badge>
+                @if (item.isPrimary) {
+                  <app-badge variant="mine">Primary</app-badge>
+                }
+                <p class="muted" style="margin: 8px 0;">
+                  {{ item.angle }} &middot; {{ item.sourceName }} &middot; {{ item.license }}
+                  @if (item.creator) { &middot; {{ item.creator }} }
+                </p>
+                <div class="row" style="grid-template-columns: 1fr 1fr;">
+                  @if (item.type === 'Video' && !item.isPrimary) {
+                    <app-button variant="secondary" (pressed)="setPrimary(item.id)">Make primary</app-button>
+                  }
+                  <app-button variant="danger" (pressed)="deleteMedia(item.id)">Delete</app-button>
+                </div>
+              </div>
+            }
+          }
+        </app-card>
+
+        <app-error-text [message]="saveError()" />
+
+        <app-card title="Link an existing video" subtitle="Already hosted elsewhere (Pexels, Pixabay, Mixkit, etc.)">
+          <form [formGroup]="linkForm" (ngSubmit)="submitLink()">
+            <app-form-field label="Video URL" for="url">
+              <input id="url" type="url" formControlName="url" placeholder="https://..." />
+            </app-form-field>
+            <app-form-field label="Poster URL (optional)" for="posterUrl">
+              <input id="posterUrl" type="url" formControlName="posterUrl" />
+            </app-form-field>
+
+            <div class="row">
+              <app-form-field label="Angle" for="angle">
+                <select id="angle" formControlName="angle">
+                  <option value="Front">Front</option>
+                  <option value="Side">Side</option>
+                  <option value="Other">Other</option>
+                </select>
+              </app-form-field>
+              <app-form-field label="Duration (s, optional)" for="durationSeconds">
+                <input id="durationSeconds" type="number" formControlName="durationSeconds" min="0" />
+              </app-form-field>
+            </div>
+
+            <app-form-field label="Source" for="sourceName">
+              <input id="sourceName" formControlName="sourceName" placeholder="Pexels" />
+            </app-form-field>
+            <app-form-field label="Source page URL (optional)" for="sourceUrl">
+              <input id="sourceUrl" type="url" formControlName="sourceUrl" />
+            </app-form-field>
+            <app-form-field label="License" for="license">
+              <input id="license" formControlName="license" placeholder="Pexels License" />
+            </app-form-field>
+            <app-form-field label="Creator (optional)" for="creator">
+              <input id="creator" formControlName="creator" />
+            </app-form-field>
+
+            <label class="muted" style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px;">
+              <input type="checkbox" formControlName="isPrimary" style="width: auto;" />
+              Make this the primary demo
+            </label>
+
+            <app-button type="submit" [disabled]="linkForm.invalid || saving()">
+              {{ saving() ? 'Saving...' : 'Link video' }}
+            </app-button>
+          </form>
+        </app-card>
+
+        <app-card title="Upload a video" subtitle="MP4 or WebM, up to 15 MB">
+          <form [formGroup]="uploadMetaForm" (ngSubmit)="submitUpload()">
+            <app-form-field label="File" for="file">
+              <input id="file" type="file" accept="video/mp4,video/webm" (change)="onFileSelected($event)" />
+            </app-form-field>
+
+            <app-form-field label="Angle" for="uploadAngle">
+              <select id="uploadAngle" formControlName="angle">
+                <option value="Front">Front</option>
+                <option value="Side">Side</option>
+                <option value="Other">Other</option>
+              </select>
+            </app-form-field>
+
+            <app-form-field label="Source" for="uploadSourceName">
+              <input id="uploadSourceName" formControlName="sourceName" placeholder="Own recording" />
+            </app-form-field>
+            <app-form-field label="Source page URL (optional)" for="uploadSourceUrl">
+              <input id="uploadSourceUrl" type="url" formControlName="sourceUrl" />
+            </app-form-field>
+            <app-form-field label="License" for="uploadLicense">
+              <input id="uploadLicense" formControlName="license" placeholder="Pexels License" />
+            </app-form-field>
+            <app-form-field label="Creator (optional)" for="uploadCreator">
+              <input id="uploadCreator" formControlName="creator" />
+            </app-form-field>
+
+            <label class="muted" style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px;">
+              <input type="checkbox" formControlName="isPrimary" style="width: auto;" />
+              Make this the primary demo
+            </label>
+
+            <app-button type="submit" [disabled]="!selectedFile() || uploadMetaForm.invalid || saving()">
+              {{ saving() ? 'Uploading...' : 'Upload video' }}
+            </app-button>
+          </form>
+        </app-card>
+      }
+    </div>
+  </div>
+</div>

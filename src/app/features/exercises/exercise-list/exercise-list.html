@@ -1,0 +1,41 @@
+<div class="page-wide">
+  <h1 class="card-title" style="font-size: 2rem; margin-bottom: 20px;">Exercise Library</h1>
+
+  @if (loading()) {
+    <app-muted-text>Loading exercises...</app-muted-text>
+  } @else if (errorMessage()) {
+    <app-error-text [message]="errorMessage()" />
+  } @else if (exercises().length === 0) {
+    <app-muted-text>No exercises available yet.</app-muted-text>
+  } @else {
+    <div class="row" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+      @for (exercise of exercises(); track exercise.id) {
+        <a
+          style="display: block; text-decoration: none; color: inherit;"
+          [routerLink]="['/app/exercises', exercise.id]"
+          (mouseenter)="onCardHover(exercise)"
+        >
+          <app-card
+            [title]="exercise.name"
+            [image]="exercise.hasVideo ? undefined : (exercise.thumbnail ?? undefined)"
+            [hasMedia]="exercise.hasVideo"
+          >
+            @if (exercise.hasVideo) {
+              <app-exercise-demo
+                card-media
+                playTrigger="hover"
+                [exerciseName]="exercise.name"
+                [loading]="!hoverDemos().has(exercise.id)"
+                [demo]="hoverDemos().get(exercise.id)?.demo ?? null"
+              />
+            }
+            <app-badge>{{ exercise.category }}</app-badge>
+            <p class="muted" style="margin-top: 8px;">
+              {{ exercise.muscleGroup }} &middot; {{ exercise.equipment }}
+            </p>
+          </app-card>
+        </a>
+      }
+    </div>
+  }
+</div>

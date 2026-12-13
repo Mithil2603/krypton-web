@@ -14,6 +14,7 @@
   --color-danger: #ff8a8a;
   --color-danger-border: #5a2a2a;
   --radius-card: 24px;
+  --radius-card-lg: 32px;
   --radius-pill: 999px;
   --radius-input: 14px;
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -57,6 +58,18 @@ a:hover {
   }
 }
 
+.page-wide {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 36px 32px 64px;
+}
+
+@media (max-width: 600px) {
+  .page-wide {
+    padding: 24px 18px 48px;
+  }
+}
+
 .card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -64,6 +77,35 @@ a:hover {
   padding: 18px 20px;
   margin-bottom: 14px;
   overflow-wrap: break-word;
+}
+
+.card.has-image {
+  padding-top: 0;
+  overflow: hidden;
+}
+
+.card-image {
+  display: block;
+  width: calc(100% + 40px);
+  height: 150px;
+  object-fit: cover;
+  margin: 0 -20px 14px;
+}
+
+/* Lets a card project rich media (e.g. app-exercise-demo) into the same
+   edge-to-edge top slot a plain `image` URL would otherwise occupy. */
+.card [card-media] {
+  display: block;
+  width: calc(100% + 40px);
+  margin: 0 -20px 14px;
+}
+
+.card [card-media] .exercise-demo-media,
+.card [card-media] .exercise-demo-skeleton,
+.card [card-media] .exercise-demo-fallback {
+  border-radius: 0;
+  aspect-ratio: auto;
+  height: 150px;
 }
 
 .card-title {
@@ -95,6 +137,49 @@ a:hover {
   color: var(--color-text-muted);
 }
 
+.field-input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.field-input-group .field-icon {
+  position: absolute;
+  left: 15px;
+  color: var(--color-text-faint);
+  pointer-events: none;
+}
+
+.field-input-group.has-icon input,
+.field-input-group.has-icon select {
+  padding-left: 44px;
+}
+
+.field-input-group input.has-toggle {
+  padding-right: 44px;
+}
+
+.field-toggle {
+  position: absolute;
+  right: 6px;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  border: none;
+  color: var(--color-text-faint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+}
+
+.field-toggle:hover {
+  color: var(--color-text);
+  background: var(--color-surface-alt);
+}
+
 input,
 select {
   width: 100%;
@@ -114,7 +199,12 @@ select:focus {
   border-color: var(--color-accent);
 }
 
-button {
+/* :where() keeps these base rules at zero specificity, so any component
+   class (e.g. .landing-cue-card, .secondary, .danger) can override them
+   without a specificity fight. Without this, `button:hover:not(:disabled)`
+   outranks single-class selectors and silently repaints their background
+   lime-green on hover while their text color is left untouched. */
+:where(button) {
   cursor: pointer;
   border: none;
   border-radius: var(--radius-pill);
@@ -127,28 +217,36 @@ button {
   transition: background 0.15s ease;
 }
 
-button:hover:not(:disabled) {
+:where(button:hover:not(:disabled)) {
   background: var(--color-accent-hover);
 }
 
-button:disabled {
+:where(button:disabled) {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-button.secondary {
+:where(button.secondary) {
   background: var(--color-surface);
   color: var(--color-text);
   border: 1px solid var(--color-border);
 }
 
-button.danger {
+:where(button.secondary:hover:not(:disabled)) {
+  background: var(--color-surface-alt);
+}
+
+:where(button.danger) {
   background: transparent;
   color: var(--color-danger);
   border: 1px solid var(--color-danger-border);
 }
 
-button.full {
+:where(button.danger:hover:not(:disabled)) {
+  background: rgba(255, 138, 138, 0.1);
+}
+
+:where(button.full) {
   width: 100%;
 }
 
@@ -252,4 +350,190 @@ nav.topbar .links .muted {
 
 nav.topbar button {
   padding: 8px 16px;
+}
+
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 24px;
+  border-radius: var(--radius-pill);
+  border: none;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-pill:hover {
+  background: var(--color-accent-hover);
+  color: var(--color-accent-contrast);
+}
+
+.btn-pill.outline {
+  background: transparent;
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.btn-pill.outline:hover {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.btn-pill.ghost {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.btn-pill.ghost:hover {
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+
+.btn-pill.sm {
+  height: 42px;
+  padding: 0 18px;
+  font-size: 0.82rem;
+}
+
+.stat-tile {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-tile .stat-tile-value {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stat-tile .stat-tile-label {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.stat-tile.accent {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.stat-tile.accent .stat-tile-value,
+.stat-tile.accent .stat-tile-label {
+  color: var(--color-accent-contrast);
+}
+
+.stat-tile.secondary {
+  background: var(--color-secondary);
+  border-color: var(--color-secondary);
+}
+
+.stat-tile.secondary .stat-tile-value,
+.stat-tile.secondary .stat-tile-label {
+  color: var(--color-accent-contrast);
+}
+
+.app-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.app-brand-mark {
+  width: 12px;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--color-accent);
+  box-shadow: 0 0 18px var(--color-accent);
+  flex-shrink: 0;
+}
+
+.app-brand-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: 1.2rem;
+}
+
+.app-brand.lg .app-brand-mark {
+  width: 16px;
+  height: 16px;
+  border-radius: 8px;
+}
+
+.app-brand.lg .app-brand-name {
+  font-size: 1.6rem;
+}
+
+.auth-card {
+  width: 100%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card-lg);
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  box-sizing: border-box;
+}
+
+.auth-card-head h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.auth-card-head p {
+  margin: 0;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-name-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.auth-switch {
+  text-align: center;
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+}
+
+.auth-switch a {
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 28px 22px;
+  }
+
+  .auth-name-row {
+    grid-template-columns: 1fr;
+  }
 }

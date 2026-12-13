@@ -1,0 +1,97 @@
+:host {
+  display: block;
+}
+
+.exercise-demo-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--color-surface-alt);
+}
+
+.exercise-demo-video,
+.exercise-demo-poster,
+.exercise-demo-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.exercise-demo-image {
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+
+.exercise-demo-image.active {
+  opacity: 1;
+}
+
+.exercise-demo-play-toggle {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  background: rgba(11, 12, 14, 0.65);
+  color: var(--color-text);
+  font-size: 0.8rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.exercise-demo-play-toggle:hover {
+  background: rgba(11, 12, 14, 0.85);
+}
+
+.exercise-demo-skeleton {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-card);
+  background: linear-gradient(
+    100deg,
+    var(--color-surface-alt) 30%,
+    var(--color-surface) 50%,
+    var(--color-surface-alt) 70%
+  );
+  background-size: 200% 100%;
+  animation: exercise-demo-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes exercise-demo-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.exercise-demo-fallback {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-card);
+  background: var(--color-surface-alt);
+  border: 1px dashed var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.exercise-demo-credit {
+  margin: 8px 0 0;
+  font-size: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exercise-demo-image {
+    transition: none;
+  }
+}

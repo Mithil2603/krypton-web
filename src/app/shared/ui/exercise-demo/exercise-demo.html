@@ -1,0 +1,73 @@
+@if (loading()) {
+  <div class="exercise-demo-skeleton" aria-hidden="true"></div>
+} @else if (hasError()) {
+  <div class="exercise-demo-fallback">
+    <span class="muted">Demo unavailable</span>
+  </div>
+} @else if (!hasContent()) {
+  <div class="exercise-demo-fallback">
+    <span class="muted">No demo yet</span>
+  </div>
+} @else if (videoToShow(); as video) {
+  <div class="exercise-demo-media">
+    <video
+      #videoEl
+      class="exercise-demo-video"
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      [poster]="video.posterUrl ?? ''"
+      [attr.aria-label]="exerciseName() + ' demonstration video'"
+      (error)="onMediaError()"
+    >
+      @if (videoSrc(); as src) {
+        <source [src]="src" type="video/mp4" />
+      }
+    </video>
+
+    @if (showReducedMotionOverlay() && video.posterUrl) {
+      <img class="exercise-demo-poster" [src]="video.posterUrl" [alt]="exerciseName() + ' demo preview'" />
+    }
+
+    <button
+      type="button"
+      class="exercise-demo-play-toggle"
+      (click)="togglePlayback()"
+      [attr.aria-label]="(shouldPlay() ? 'Pause' : 'Play') + ' demo for ' + exerciseName()"
+    >
+      {{ shouldPlay() ? '❚❚' : '▶' }}
+    </button>
+  </div>
+
+  <p class="exercise-demo-credit muted">
+    @if (video.creditUrl) {
+      <a [href]="video.creditUrl" target="_blank" rel="noopener noreferrer">{{ video.credit }}</a>
+    } @else {
+      {{ video.credit }}
+    }
+  </p>
+} @else {
+  <div class="exercise-demo-media">
+    @for (image of imagesToShow(); track image; let i = $index) {
+      <img
+        class="exercise-demo-image"
+        [class.active]="i === activeImageIndex()"
+        [src]="image"
+        [alt]="exerciseName() + ' demo frame ' + (i + 1)"
+        loading="lazy"
+        (error)="onMediaError()"
+      />
+    }
+  </div>
+
+  @if (demo()?.credit; as credit) {
+    <p class="exercise-demo-credit muted">
+      @if (demo()?.creditUrl; as creditUrl) {
+        <a [href]="creditUrl" target="_blank" rel="noopener noreferrer">{{ credit }}</a>
+      } @else {
+        {{ credit }}
+      }
+    </p>
+  }
+}

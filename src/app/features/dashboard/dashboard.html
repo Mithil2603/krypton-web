@@ -1,0 +1,45 @@
+<div class="page-wide">
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 28px;">
+    <div>
+      <p class="muted" style="margin: 0 0 4px;">{{ today() }}</p>
+      <h1 class="card-title" style="font-size: 2rem; margin: 0;">{{ greeting() }}, {{ firstName() }}</h1>
+    </div>
+    <app-link-button routerLink="/app/workouts">Browse workouts</app-link-button>
+  </div>
+
+  @if (loading()) {
+    <app-muted-text>Loading your dashboard...</app-muted-text>
+  } @else if (errorMessage()) {
+    <app-error-text [message]="errorMessage()" />
+  } @else {
+    <div class="row" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-bottom: 28px;">
+      <app-stat-tile variant="accent" [value]="workouts().length.toString()" label="Workouts available" />
+      <app-stat-tile variant="secondary" [value]="systemCount().toString()" label="Coach programs" />
+      <app-stat-tile [value]="customCount().toString()" label="Your own workouts" />
+    </div>
+
+    <h2 class="card-title" style="font-size: 1.3rem; margin-bottom: 14px;">Jump back in</h2>
+
+    @if (spotlight().length === 0) {
+      <app-muted-text>No workouts available yet.</app-muted-text>
+    } @else {
+      <div class="row" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+        @for (workout of spotlight(); track workout.id) {
+          <app-card [title]="workout.name" [image]="workoutImage(workout.id)">
+            @if (workout.isSystemWorkout) {
+              <app-badge variant="system">System</app-badge>
+            } @else {
+              <app-badge variant="mine">Mine</app-badge>
+            }
+            <p class="muted" style="margin: 8px 0 14px;">
+              {{ workout.location || 'Anywhere' }} &middot; ~{{ workout.estimatedMinutes }} min
+            </p>
+            <app-link-button [routerLink]="['/app/workouts', workout.id]" variant="ghost" size="sm">
+              View workout
+            </app-link-button>
+          </app-card>
+        }
+      </div>
+    }
+  }
+</div>
