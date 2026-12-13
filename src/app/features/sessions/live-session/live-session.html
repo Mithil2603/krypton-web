@@ -26,7 +26,117 @@
 
     <app-error-text [message]="actionError()" />
 
-    @if (isInProgress()) {
+    @if (isInProgress() && mode() === 'guided') {
+      <div class="guided">
+        @if (guidedCompleted() && completionSummary(); as summary) {
+          <app-card class="guided-complete">
+            <span class="guided-complete-tag">WORKOUT COMPLETE</span>
+            <h2 class="guided-complete-title">Nice work<span class="accent">.</span></h2>
+            <div class="guided-complete-stats">
+              <div class="guided-complete-stat">
+                <span class="guided-complete-stat-value">{{ formatTime(summary.durationSeconds) }}</span>
+                <span class="guided-complete-stat-label">Duration</span>
+              </div>
+              <div class="guided-complete-stat">
+                <span class="guided-complete-stat-value">{{ summary.totalSets }}</span>
+                <span class="guided-complete-stat-label">Sets</span>
+              </div>
+              <div class="guided-complete-stat">
+                <span class="guided-complete-stat-value">{{ summary.totalReps }}</span>
+                <span class="guided-complete-stat-label">Reps</span>
+              </div>
+            </div>
+            <app-button (pressed)="goToDashboard()">Back to dashboard</app-button>
+          </app-card>
+        } @else if (!guidedStarted()) {
+          <app-card class="guided-start">
+            <span class="guided-start-tag">GUIDED SESSION</span>
+            <h2 class="guided-start-title">{{ workout()?.name }}</h2>
+            <p class="guided-start-meta">
+              {{ workout()?.exercises?.length }} exercises &middot;
+              ~{{ workout()?.estimatedMinutes }} min &middot; auto-timed, hands-free
+            </p>
+            <app-button [disabled]="!workout()?.exercises?.length" (pressed)="startGuidedSession()">
+              Start workout
+            </app-button>
+            <button type="button" class="guided-manual-link" (click)="switchMode('manual')">
+              Prefer to log sets manually?
+            </button>
+          </app-card>
+        } @else {
+          <app-card class="guided-player">
+            <div class="guided-overall">
+              <div class="guided-overall-track">
+                <div class="guided-overall-fill" [style.width.%]="overallProgress() * 100"></div>
+              </div>
+              <span class="guided-overall-time">
+                {{ formatTime(elapsedSeconds()) }} / {{ formatTime(totalWorkoutSeconds()) }}
+              </span>
+            </div>
+
+            @if (currentPhase(); as phase) {
+              <div class="guided-exercise-name">
+                {{ phase.exerciseName }}<span class="accent">.</span>
+              </div>
+              <p class="guided-set-label">
+                Set {{ phase.setNumber }} of {{ phase.totalSets }}
+                @if (phase.reps) { &middot; aim for {{ phase.reps }} reps }
+              </p>
+
+              <div class="guided-ring-wrap">
+                <svg viewBox="0 0 120 120" class="guided-ring">
+                  <circle class="guided-ring-track" cx="60" cy="60" r="54" />
+                  <circle
+                    class="guided-ring-progress"
+                    [class.rest]="phase.type === 'rest'"
+                    cx="60"
+                    cy="60"
+                    r="54"
+                    [style.stroke-dasharray]="ringCircumference"
+                    [style.stroke-dashoffset]="ringOffset()"
+                  />
+                </svg>
+                <div class="guided-ring-label">
+                  <span class="guided-ring-phase" [class.rest]="phase.type === 'rest'">
+                    {{ phase.type === 'rest' ? 'REST' : 'WORK' }}
+                  </span>
+                  <span class="guided-ring-time">{{ formatTime(phaseSecondsRemaining()) }}</span>
+                </div>
+              </div>
+
+              <app-card [hasMedia]="true" class="guided-demo">
+                <div card-media>
+                  <app-exercise-demo
+                    [demo]="currentExerciseDemo()?.demo ?? null"
+                    [loading]="loadingDemo()"
+                    [exerciseName]="phase.exerciseName"
+                    playTrigger="visible"
+                  />
+                </div>
+              </app-card>
+
+              @if (nextPhase(); as next) {
+                <p class="guided-next">
+                  Up next: {{ next.type === 'rest' ? 'Rest' : next.exerciseName }}
+                </p>
+              }
+
+              <div class="guided-controls">
+                <app-button variant="secondary" (pressed)="toggleGuidedPause()">
+                  {{ playing() ? 'Pause' : 'Resume' }}
+                </app-button>
+                <app-button variant="secondary" (pressed)="skipPhase()">Skip</app-button>
+                <app-button variant="danger" [disabled]="finishing()" (pressed)="endGuidedSession()">
+                  End
+                </app-button>
+              </div>
+            }
+          </app-card>
+        }
+      </div>
+    }
+
+    @if (isInProgress() && mode() === 'manual') {
       <app-card>
         <app-exercise-demo
           [demo]="currentExerciseDemo()?.demo ?? null"
@@ -101,6 +211,10 @@
           Abandon
         </app-button>
       </div>
+
+      <button type="button" class="guided-manual-link" (click)="switchMode('guided')">
+        Switch back to guided mode
+      </button>
     }
 
     @if (s.previousValues.length > 0) {

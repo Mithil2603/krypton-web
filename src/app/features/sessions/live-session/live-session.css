@@ -1,0 +1,223 @@
+:host {
+  display: block;
+}
+
+.accent {
+  color: var(--color-accent);
+}
+
+.guided {
+  margin: 16px 0;
+}
+
+.guided-manual-link {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  text-align: center;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.guided-manual-link:hover {
+  color: var(--color-accent);
+}
+
+/* --- Start screen --- */
+
+.guided-start {
+  text-align: center;
+  padding-top: 8px;
+}
+
+.guided-start-tag {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
+}
+
+.guided-start-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  margin: 10px 0 6px;
+}
+
+.guided-start-meta {
+  color: var(--color-text-muted);
+  margin: 0 0 20px;
+}
+
+/* --- Player --- */
+
+.guided-player {
+  text-align: center;
+}
+
+.guided-overall {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.guided-overall-track {
+  flex: 1;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-border);
+  overflow: hidden;
+}
+
+.guided-overall-fill {
+  height: 100%;
+  background: var(--color-accent);
+  border-radius: var(--radius-pill);
+  transition: width 0.2s linear;
+}
+
+.guided-overall-time {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.guided-exercise-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  margin: 0 0 2px;
+}
+
+.guided-set-label {
+  color: var(--color-text-muted);
+  margin: 0 0 18px;
+}
+
+.guided-ring-wrap {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 0 auto 18px;
+}
+
+.guided-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.guided-ring-track {
+  fill: none;
+  stroke: var(--color-border);
+  stroke-width: 8;
+}
+
+.guided-ring-progress {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.2s linear;
+}
+
+.guided-ring-progress.rest {
+  stroke: var(--color-secondary);
+}
+
+.guided-ring-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.guided-ring-phase {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--color-accent);
+}
+
+.guided-ring-phase.rest {
+  color: var(--color-secondary);
+}
+
+.guided-ring-time {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-variant-numeric: tabular-nums;
+}
+
+.guided-demo {
+  margin-bottom: 14px;
+}
+
+.guided-next {
+  color: var(--color-text-muted);
+  margin: 0 0 18px;
+}
+
+.guided-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+/* --- Completion summary --- */
+
+.guided-complete {
+  text-align: center;
+  padding-top: 8px;
+}
+
+.guided-complete-tag {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
+}
+
+.guided-complete-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  margin: 10px 0 20px;
+}
+
+.guided-complete-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.guided-complete-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 8px;
+  border-radius: var(--radius-input);
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+}
+
+.guided-complete-stat-value {
+  font-family: var(--font-display);
+  font-size: 22px;
+}
+
+.guided-complete-stat-label {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
