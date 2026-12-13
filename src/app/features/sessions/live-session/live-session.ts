@@ -9,12 +9,20 @@ import { ExerciseService } from '../../../core/services/exercise.service';
 import {
   CompleteSessionResponse,
   SessionDetailResponse,
-  SessionLogResponse
+  SessionLogResponse,
 } from '../../../core/models/session.models';
 import { WorkoutDetail } from '../../../core/models/workout.models';
 import { ExerciseDetail } from '../../../core/models/exercise.models';
 import { extractErrorMessage } from '../../../core/utils/error.util';
-import { Card, Button, StatusPill, FormField, ErrorText, MutedText, ExerciseDemoPlayer } from '../../../shared/ui';
+import {
+  Card,
+  Button,
+  StatusPill,
+  FormField,
+  ErrorText,
+  MutedText,
+  ExerciseDemoPlayer,
+} from '../../../shared/ui';
 
 interface GuidedPhase {
   type: 'work' | 'rest';
@@ -41,10 +49,10 @@ const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
     FormField,
     ErrorText,
     MutedText,
-    ExerciseDemoPlayer
+    ExerciseDemoPlayer,
   ],
   templateUrl: './live-session.html',
-  styleUrl: './live-session.css'
+  styleUrl: './live-session.css',
 })
 export class LiveSession implements OnInit {
   private readonly fb = inject(FormBuilder);
@@ -88,7 +96,7 @@ export class LiveSession implements OnInit {
   readonly currentPhase = computed(() => this.phasesSignal()[this.phaseIndex()] ?? null);
   readonly nextPhase = computed(() => this.phasesSignal()[this.phaseIndex() + 1] ?? null);
   readonly totalWorkoutSeconds = computed(() =>
-    this.phasesSignal().reduce((sum, p) => sum + p.seconds, 0)
+    this.phasesSignal().reduce((sum, p) => sum + p.seconds, 0),
   );
   readonly elapsedSeconds = computed(() => {
     const phases = this.phasesSignal();
@@ -129,12 +137,12 @@ export class LiveSession implements OnInit {
     setNumber: [1, [Validators.required, Validators.min(1)]],
     reps: [null as number | null],
     weightKg: [null as number | null],
-    durationSeconds: [null as number | null]
+    durationSeconds: [null as number | null],
   });
 
   readonly swapForm = this.fb.group({
     originalExerciseId: [0, [Validators.required, Validators.min(1)]],
-    newExerciseId: [0, [Validators.required, Validators.min(1)]]
+    newExerciseId: [0, [Validators.required, Validators.min(1)]],
   });
 
   constructor() {
@@ -230,7 +238,7 @@ export class LiveSession implements OnInit {
           setNumber: set,
           totalSets: exercise.sets,
           reps: exercise.reps,
-          seconds: workSeconds
+          seconds: workSeconds,
         });
         phases.push({
           type: 'rest',
@@ -239,7 +247,7 @@ export class LiveSession implements OnInit {
           setNumber: set,
           totalSets: exercise.sets,
           reps: exercise.reps,
-          seconds: exercise.restSeconds
+          seconds: exercise.restSeconds,
         });
       }
     }
@@ -347,12 +355,12 @@ export class LiveSession implements OnInit {
         setNumber: phase.setNumber,
         reps: phase.reps,
         weightKg: null,
-        durationSeconds: phase.seconds
+        durationSeconds: phase.seconds,
       })
       .subscribe({
         // The guided timer keeps running even if a background log call fails;
         // the final summary refresh will surface anything genuinely missing.
-        error: () => {}
+        error: () => {},
       });
   }
 
@@ -373,7 +381,7 @@ export class LiveSession implements OnInit {
       },
       error: (err: HttpErrorResponse) => {
         this.actionError.set(extractErrorMessage(err));
-      }
+      },
     });
   }
 
@@ -432,7 +440,7 @@ export class LiveSession implements OnInit {
         this.loadingDemo.set(false);
       },
       // The live set logger must keep working even if the demo fetch fails.
-      error: () => this.loadingDemo.set(false)
+      error: () => this.loadingDemo.set(false),
     });
   }
 
@@ -452,7 +460,7 @@ export class LiveSession implements OnInit {
         setNumber: value.setNumber!,
         reps: value.reps,
         weightKg: value.weightKg,
-        durationSeconds: value.durationSeconds
+        durationSeconds: value.durationSeconds,
       })
       .subscribe({
         next: () => {
@@ -462,7 +470,7 @@ export class LiveSession implements OnInit {
         error: (err: HttpErrorResponse) => {
           this.actionError.set(extractErrorMessage(err));
           this.logging.set(false);
-        }
+        },
       });
   }
 
@@ -479,7 +487,7 @@ export class LiveSession implements OnInit {
     this.sessionService
       .swapExercise(this.sessionId, {
         originalExerciseId: value.originalExerciseId!,
-        newExerciseId: value.newExerciseId!
+        newExerciseId: value.newExerciseId!,
       })
       .subscribe({
         next: () => {
@@ -489,7 +497,7 @@ export class LiveSession implements OnInit {
         error: (err: HttpErrorResponse) => {
           this.actionError.set(extractErrorMessage(err));
           this.swapping.set(false);
-        }
+        },
       });
   }
 
@@ -514,7 +522,7 @@ export class LiveSession implements OnInit {
       error: (err: HttpErrorResponse) => {
         this.actionError.set(extractErrorMessage(err));
         this.finishing.set(false);
-      }
+      },
     });
   }
 
@@ -541,7 +549,7 @@ export class LiveSession implements OnInit {
             error: (err: HttpErrorResponse) => {
               this.errorMessage.set(extractErrorMessage(err));
               this.loading.set(false);
-            }
+            },
           });
         } else {
           this.loading.set(false);
@@ -551,7 +559,7 @@ export class LiveSession implements OnInit {
         this.errorMessage.set(extractErrorMessage(err));
         this.loading.set(false);
         this.finishing.set(false);
-      }
+      },
     });
   }
 }

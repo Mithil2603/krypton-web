@@ -39,14 +39,6 @@
       {{ shouldPlay() ? '❚❚' : '▶' }}
     </button>
   </div>
-
-  <p class="exercise-demo-credit muted">
-    @if (video.creditUrl) {
-      <a [href]="video.creditUrl" target="_blank" rel="noopener noreferrer">{{ video.credit }}</a>
-    } @else {
-      {{ video.credit }}
-    }
-  </p>
 } @else {
   <div class="exercise-demo-media">
     @for (image of imagesToShow(); track image; let i = $index) {
@@ -60,14 +52,4 @@
       />
     }
   </div>
-
-  @if (demo()?.credit; as credit) {
-    <p class="exercise-demo-credit muted">
-      @if (demo()?.creditUrl; as creditUrl) {
-        <a [href]="creditUrl" target="_blank" rel="noopener noreferrer">{{ credit }}</a>
-      } @else {
-        {{ credit }}
-      }
-    </p>
-  }
 }
